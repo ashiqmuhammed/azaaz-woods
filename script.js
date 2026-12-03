@@ -43,28 +43,32 @@
     if (!teapoyWidget) return;
 
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? clamp(window.scrollY / maxScroll, 0, 1) : 0;
+    const rawPct = maxScroll > 0 ? clamp(window.scrollY / maxScroll, 0, 1) : 0;
+
+    // Mobile pages stack into tall single columns; speed up progress so assembly feels crisp
+    const isMobile = window.innerWidth <= 768;
+    const pct = isMobile ? clamp(rawPct * 1.45, 0, 1) : rawPct;
 
     // Stage 1: Table's slotted mahogany legs rise from floor (0% -> 28%)
     const pLegs = progress(pct, 0.0, 0.28);
     if (tpShadow) tpShadow.style.opacity = (0.25 + pLegs * 0.75).toFixed(3);
     if (tpLegs) {
       tpLegs.style.opacity = (0.2 + pLegs * 0.8).toFixed(3);
-      tpLegs.style.transform = `translateY(${((1 - pLegs) * 16).toFixed(1)}px)`;
+      tpLegs.style.transform = `translate3d(0, ${((1 - pLegs) * 16).toFixed(1)}px, 0)`;
     }
 
     // Stage 2: Mahogany perimeter frame & side rails lock onto legs (22% -> 52%)
     const pFrame = progress(pct, 0.22, 0.52);
     if (tpFrame) {
       tpFrame.style.opacity = pFrame.toFixed(3);
-      tpFrame.style.transform = `translateY(${((1 - pFrame) * -14).toFixed(1)}px)`;
+      tpFrame.style.transform = `translate3d(0, ${((1 - pFrame) * -14).toFixed(1)}px, 0)`;
     }
 
     // Stage 3: White Carrara marble top plate lowers into place (46% -> 76%)
     const pTop = progress(pct, 0.46, 0.76);
     if (tpTopPlate) {
       tpTopPlate.style.opacity = pTop.toFixed(3);
-      tpTopPlate.style.transform = `translateY(${((1 - pTop) * -28).toFixed(1)}px)`;
+      tpTopPlate.style.transform = `translate3d(0, ${((1 - pTop) * -28).toFixed(1)}px, 0)`;
     }
 
     // Stage 4: Natural marble veins draw across top plate (68% -> 88%)
@@ -260,17 +264,39 @@
     let zoom = 1;
     let panX = 0;
     let panY = 0;
-    let pointerDown = false;
+
+    // Multi-pointer state for pinch-to-zoom, pan, swipe, and double-tap
+    const activePointers = new Map();
     let startX = 0;
     let startY = 0;
     let startPanX = 0;
     let startPanY = 0;
     let swipeDeltaX = 0;
+    let movedDist = 0;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+    let lastTapTime = 0;
+
+    function clampPan() {
+      if (zoom <= 1) {
+        panX = 0;
+        panY = 0;
+        return;
+      }
+      const rect = lbImg.getBoundingClientRect();
+      const baseW = rect.width / zoom;
+      const baseH = rect.height / zoom;
+      const maxPanX = Math.max(0, (baseW * zoom - lbStage.clientWidth * 0.7) / 2);
+      const maxPanY = Math.max(0, (baseH * zoom - lbStage.clientHeight * 0.7) / 2);
+      panX = clamp(panX, -maxPanX, maxPanX);
+      panY = clamp(panY, -maxPanY, maxPanY);
+    }
 
     function applyTransform() {
-      lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      clampPan();
+      lbImg.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`;
       if (lbZoomPct) lbZoomPct.textContent = Math.round(zoom * 100) + '%';
-      lbStage.classList.toggle('is-zoomed', zoom > 1);
+      lbStage.classList.toggle('is-zoomed', zoom > 1.02);
     }
 
     function resetZoom() {
@@ -281,12 +307,19 @@
     }
 
     function setZoom(nextZoom) {
-      zoom = clamp(nextZoom, 1, 3);
-      if (zoom === 1) {
+      zoom = clamp(nextZoom, 1, 3.5);
+      if (zoom <= 1.02) {
+        zoom = 1;
         panX = 0;
         panY = 0;
       }
       applyTransform();
+    }
+
+    function getPinchDist() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
     }
 
     function renderSlide(index) {
@@ -317,6 +350,7 @@
     }
 
     function closeLightbox() {
+      activePointers.clear();
       lightbox.classList.remove('open');
       setTimeout(function () {
         if (!lightbox.classList.contains('open')) {
@@ -349,12 +383,6 @@
     if (lbZoomOut) lbZoomOut.addEventListener('click', function () { setZoom(zoom - 0.5); });
     if (lbZoomReset) lbZoomReset.addEventListener('click', resetZoom);
 
-    // Double-click to toggle zoom
-    lbImg.addEventListener('dblclick', function (e) {
-      e.preventDefault();
-      setZoom(zoom > 1 ? 1 : 2);
-    });
-
     // Mouse wheel zoom
     lbStage.addEventListener('wheel', function (e) {
       e.preventDefault();
@@ -362,48 +390,100 @@
       setZoom(zoom + delta);
     }, { passive: false });
 
-    // Pointer drag: pan when zoomed, swipe when at 1x
+    // Unified Pointer Events: 2-finger pinch zoom, 1-finger pan/swipe, & double-tap zoom
     lbStage.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      pointerDown = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      startPanX = panX;
-      startPanY = panY;
-      swipeDeltaX = 0;
-      lbStage.classList.add('is-dragging');
-      lbStage.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (lbStage.setPointerCapture) {
+        try { lbStage.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      if (activePointers.size === 1) {
+        startX = e.clientX;
+        startY = e.clientY;
+        startPanX = panX;
+        startPanY = panY;
+        swipeDeltaX = 0;
+        movedDist = 0;
+        lbStage.classList.add('is-dragging');
+      } else if (activePointers.size === 2) {
+        pinchStartDist = getPinchDist();
+        pinchStartZoom = zoom;
+        swipeDeltaX = 0;
+        lbStage.classList.add('is-dragging');
+      }
     });
 
     lbStage.addEventListener('pointermove', function (e) {
-      if (!pointerDown) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (zoom > 1) {
-        panX = startPanX + dx;
-        panY = startPanY + dy;
-        applyTransform();
-      } else {
-        swipeDeltaX = dx;
-        lbImg.style.transform = `translateX(${(dx * 0.35).toFixed(1)}px) scale(1)`;
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 2 && pinchStartDist > 0) {
+        const dist = getPinchDist();
+        setZoom(pinchStartZoom * (dist / pinchStartDist));
+        return;
+      }
+
+      if (activePointers.size === 1) {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        movedDist = Math.max(movedDist, Math.hypot(dx, dy));
+
+        if (zoom > 1.02) {
+          panX = startPanX + dx;
+          panY = startPanY + dy;
+          applyTransform();
+        } else {
+          swipeDeltaX = dx;
+          lbImg.style.transform = `translate3d(${(dx * 0.35).toFixed(1)}px, 0, 0) scale(1)`;
+        }
       }
     });
 
     function endPointer(e) {
-      if (!pointerDown) return;
-      pointerDown = false;
-      lbStage.classList.remove('is-dragging');
-      if (lbStage.hasPointerCapture(e.pointerId)) {
-        lbStage.releasePointerCapture(e.pointerId);
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+
+      if (lbStage.hasPointerCapture && lbStage.hasPointerCapture(e.pointerId)) {
+        try { lbStage.releasePointerCapture(e.pointerId); } catch (_) {}
       }
-      if (zoom === 1) {
-        if (swipeDeltaX < -55) {
+
+      if (activePointers.size === 1) {
+        // Transition smoothly from 2-finger pinch back to 1-finger pan
+        const remaining = Array.from(activePointers.values())[0];
+        startX = remaining.x;
+        startY = remaining.y;
+        startPanX = panX;
+        startPanY = panY;
+        pinchStartDist = 0;
+        return;
+      }
+
+      lbStage.classList.remove('is-dragging');
+      pinchStartDist = 0;
+
+      // Double-tap / double-click detection when finger didn't drag
+      if (movedDist < 14) {
+        const now = Date.now();
+        if (now - lastTapTime < 320) {
+          setZoom(zoom > 1.05 ? 1 : 2.2);
+          lastTapTime = 0;
+          swipeDeltaX = 0;
+          return;
+        }
+        lastTapTime = now;
+      }
+
+      if (zoom <= 1.02) {
+        if (swipeDeltaX < -45) {
           renderSlide(currentIndex + 1);
-        } else if (swipeDeltaX > 55) {
+        } else if (swipeDeltaX > 45) {
           renderSlide(currentIndex - 1);
         } else {
           applyTransform();
         }
+      } else {
+        applyTransform();
       }
       swipeDeltaX = 0;
     }

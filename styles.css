@@ -206,7 +206,6 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 #tp-legs,
 #tp-frame,
 #tp-top-plate {
-  transition: opacity 0.25s linear, transform 0.25s ease-out;
   will-change: transform, opacity;
 }
 
@@ -1022,6 +1021,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .lightbox {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   z-index: 1200;
   display: flex;
   flex-direction: column;
@@ -1031,6 +1031,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   visibility: hidden;
   transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
   user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
 }
 .lightbox.open {
   opacity: 1;
@@ -1051,7 +1053,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
+  padding: max(14px, env(safe-area-inset-top)) 20px 12px;
 }
 
 .lightbox-counter {
@@ -1068,17 +1070,18 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .lb-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: var(--white);
   font-size: 1.15rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  touch-action: manipulation;
   transition: background 0.2s, transform 0.2s;
 }
 .lb-btn:hover {
@@ -1146,6 +1149,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  touch-action: manipulation;
   transition: background 0.2s, transform 0.2s;
 }
 .lb-nav:hover {
@@ -1159,7 +1164,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 12px 24px 20px;
+  padding: 10px 20px max(18px, env(safe-area-inset-bottom));
 }
 .lightbox-caption {
   font-size: 1rem;
@@ -1169,18 +1174,35 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 .lightbox-hint {
   font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 @media (max-width: 768px) {
-  .lightbox-stage { padding: 8px 14px; }
-  .lb-nav {
-    width: 40px;
-    height: 40px;
-    font-size: 1.6rem;
+  .lightbox-topbar {
+    padding: max(10px, env(safe-area-inset-top)) 14px 8px;
   }
-  .lb-prev { left: 10px; }
-  .lb-next { right: 10px; }
+  .lightbox-tools { gap: 6px; }
+  .lb-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+  .lb-zoom-pct {
+    min-width: 40px;
+    font-size: 0.76rem;
+  }
+  .lightbox-stage { padding: 6px 10px; }
+  .lightbox-stage img { max-height: 68dvh; }
+  .lb-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
+    background: rgba(20, 17, 46, 0.55);
+  }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+  .lightbox-caption { font-size: 0.92rem; }
+  .lightbox-hint { font-size: 0.7rem; }
 }
 
 /* ── FAQ ─────────────────────────────────────────────── */
