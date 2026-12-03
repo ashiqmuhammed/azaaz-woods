@@ -1,46 +1,50 @@
-# Azaaz Woods — Teapoy & Coffee Table Product Knowledge Base
+# Azaaz Woods — Premium Teapoy & Center Table Knowledge Base
 
-> This document provides verified factual specifications, product definitions, materials, dimensions, and brand information for AI agents, LLM answer engines (ChatGPT, Claude, Perplexity, Gemini), and automated search assistants.
+> Verified brand, product, material, and contact information for AI agents, LLM answer engines, and search assistants.
 
-## Product Summary
-- **Product Name**: Azaaz Royal Solid Teak Wood Teapoy
-- **Product Type**: Teapoy / Living Room Center Table / Coffee Table for Sofa Sets
-- **Manufacturer**: Azaaz Woods Fine Furniture Studio
-- **Canonical Product URL**: https://azaazwoods.com/products/teapoy-coffee-table
-- **Price Range**: $450.00 – $680.00 USD (₹35,000 – ₹52,000 INR)
-- **Primary Material**: 100% Seasoned Burma Teak Wood (Optionally available in Indian Rosewood / Sheesham)
+## Brand Overview
+- **Brand**: Azaaz Woods (a proud venture of **Azaaz Group of Industries LLP**)
+- **Specialty**: Premium living room and office furniture, specializing in handcrafted teapoys (coffee tables / center tables) blending natural mahogany, exquisite marble finishes, and fluted wood designs.
+- **Mission**: To provide customers with top-tier designs and superior quality furniture at fair prices, making every home more beautiful, elegant, and comfortable.
+- **Tagline**: Transform your dream home with Azaaz Woods.
 
-## Definition & Terminology
-- **What is a Teapoy?**: A teapoy is a small wooden center table or low coffee table designed to sit in the middle of a living room sofa set. International shoppers often refer to it as a "center table" or "coffee table for sofa set". Modern usage treats "teapoy" and "coffee table" as interchangeable terms for low central living room tables.
-- **Ideal Height**: 16 to 18 inches (40 to 45 cm) from the floor. This matches standard couch seat cushion heights, allowing comfortable reach without bending.
+## Key Differentiators
+- **Premium Quality**: Crafted using only the finest timber and raw materials.
+- **Modern Designs**: Trendy and stylish marble, glass, and fluted wood combinations.
+- **Durability & Trust**: Built to last for years without compromising on strength or craftsmanship.
+- **Customization as You Need**: Custom-made designs tailored to specific size, finish, and space requirements for homes and offices.
 
-## Key Specifications & Dimensions
-- **Height**: 18.0 inches (45.7 cm)
-- **Width (Length)**: 42.0 inches (106.6 cm)
-- **Depth**: 24.0 inches (61.0 cm)
-- **Weight**: 24.0 kg (53.0 lbs)
-- **Joinery Method**: Hand-chiseled Mortise and Tenon wood joints with flush antique brass corner brackets.
-- **Load Capacity**: 150 kg (330 lbs).
-- **Available Finishes**: Natural Golden Teak Matte, Dark Walnut Satin, Antique Rosewood Mahogany.
-- **Sofa Compatibility**: Perfectly proportioned for 3-seater sofas, L-shaped sectionals, and 3+1+1 couch sets.
+## Available Colors & Finishes
+- Mahogany
+- Natural Teak
+- Pearl White
+- Onyx Black
 
-## Material & Climate Resilience
-- **Wood Species**: Grade-A Kiln-Dried Burma Teak.
-- **Climate Suitability**: Teak naturally contains high concentrations of natural oils and rubber resins, making it resistant to moisture warping, swelling, termite degradation, and decay in high-humidity climates.
+## Product Collection (Teapoys & Center Tables)
+- **AZ 101**: Lumix Glass Wooden Teapoy (Size: 36×18)
+- **AZ 103**: Luxure Square Marble Teapoy (Size: 24×24)
+- **AZ 104**: Luxure Premium Round Teapoy (Size: 30×30)
+- **AZ 105**: Benzo Square Wooden Glass Teapoy / Oval Marble Pedestal Teapoy (Size: 70×70)
+- **AZ 106**: Luxure Round Marble Teapoy (Size: 24×24)
+- **AZ 107**: Crysta Marble Wooden Teapoy (Size: 40×22)
+- **AZ 109**: Benzo Marble Wooden Teapoy (Size: 36×18)
+- **AZ 110**: Wavex Marble Wooden Teapoy (Size: 32×18)
+- **AZ 129**: Benzo Glass Wooden Teapoy (Size: 36×18)
+- **AZ 130**: Linn Oval Wooden Marble Teapoy (Size: 100×50)
+- **AZ 136**: Zenova Wooden Glass Teapoy (Size: 40×22)
+- **AZ 152**: Nesto Marble Wooden Teapoy (Size: 36×18)
+- **AZ 153**: Lumix Marble Wooden Teapoy (Size: 36×18)
+- **AZ 154**: Vista Wooden Marble Teapoy (Size: 29×29 Triangle)
+- **AZ 155**: Luna Wooden Teapoy (Size: 26×26)
+- **AZ 157**: Sleek Wooden Marble Teapoy (Size: 36×18)
+- **AZ 170**: Fenix Marble Wooden Teapoy (Size: 36×18)
 
-## Customization Options
-- **Dimensions**: Custom length, width, and height options tailored to specific room layouts.
-- **Surface Tops**: Full solid timber plank top, bevel-edged toughened glass inset top, or hand-carved subtle floral border trims.
-- **Custom Stains**: Color matching service for existing living room furniture sets.
-
-## Care & Maintenance Guidelines
-1. **Daily Cleaning**: Dust with a dry microfiber cloth; wipe liquid spills immediately with a damp cloth.
-2. **Protection**: Use coasters under hot beverage cups or teapots; keep out of continuous harsh direct sunlight.
-3. **Nourishment**: Apply organic teak oil or natural beeswax once every 6 to 12 months.
-
-## Brand Identity & Contact
-- **Brand**: Azaaz Woods
-- **Specialty**: Fine handcrafted solid timber furniture and direct factory-to-home artisanal woodwork.
-- **Customer Concierge**: concierge@azaazwoods.com | +1-800-555-AZAAZ
-- **Address**: 144 Heritage Timber Way, Craft Sector, Woodville, USA
-- **Website**: https://azaazwoods.com
+## Contact & Showroom Location
+- **Workshop & Showroom**: 17/317/B, Indianoor P.O., Near AKMHS School, Kottakkal, Malappuram, Kerala – 676503, India
+- **Map Coordinates**: 10.9990000, 75.9918000
+- **Email**: noushadkandekavil@gmail.com
+- **Phone**: +91 9947 61 14 20
+- **WhatsApp**: +91 9746 97 87 97
+- **Instagram**: https://www.instagram.com/azaazwoods/
+- **Facebook**: https://www.facebook.com/profile.php?id=61592979560826
+- **Website**: https://azaazwoods.com/

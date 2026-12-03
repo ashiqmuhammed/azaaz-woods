@@ -27,16 +27,17 @@
     return clamp((pct - start) / (end - start), 0, 1);
   }
 
-  /* ── 1. Scroll-Driven Fluted Wood & Marble Teapoy SVG ── */
+  /* ── 1. Scroll-Driven AZ 152 Nesto Marble (Legs to Top Plate) ── */
   const teapoyWidget = document.getElementById('teapoy-widget');
   const tpShadow     = document.getElementById('tp-shadow');
   const tpLegs       = document.getElementById('tp-legs');
-  const tpBody       = document.getElementById('tp-body');
-  const tpMarbleTop  = document.getElementById('tp-marble-top');
+  const tpFrame      = document.getElementById('tp-frame');
+  const tpTopPlate   = document.getElementById('tp-top-plate');
   const tpSheen      = document.getElementById('tp-sheen');
   const tpLabel      = document.getElementById('teapoy-label');
   const vein1        = document.getElementById('marble-vein1');
   const vein2        = document.getElementById('marble-vein2');
+  const vein3        = document.getElementById('marble-vein3');
 
   function updateTeapoyOnScroll() {
     if (!teapoyWidget) return;
@@ -44,57 +45,56 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 0 ? clamp(window.scrollY / maxScroll, 0, 1) : 0;
 
-    // Stage 1: Tapered angled mahogany legs & shadow (0% -> 22%)
-    const pLegs = progress(pct, 0.0, 0.22);
-    if (tpShadow) tpShadow.style.opacity = (0.25 + pLegs * 0.65).toFixed(3);
+    // Stage 1: Table's slotted mahogany legs rise from floor (0% -> 28%)
+    const pLegs = progress(pct, 0.0, 0.28);
+    if (tpShadow) tpShadow.style.opacity = (0.25 + pLegs * 0.75).toFixed(3);
     if (tpLegs) {
-      tpLegs.style.opacity = pLegs.toFixed(3);
-      tpLegs.style.transform = `translateY(${((1 - pLegs) * -18).toFixed(1)}px)`;
+      tpLegs.style.opacity = (0.2 + pLegs * 0.8).toFixed(3);
+      tpLegs.style.transform = `translateY(${((1 - pLegs) * 16).toFixed(1)}px)`;
     }
 
-    // Stage 2: Fluted mahogany body & slats (18% -> 46%)
-    const pBody = progress(pct, 0.18, 0.46);
-    if (tpBody) {
-      tpBody.style.opacity = pBody.toFixed(3);
-      tpBody.style.transform = `scaleY(${(0.55 + pBody * 0.45).toFixed(3)})`;
-      tpBody.style.transformOrigin = 'center bottom';
+    // Stage 2: Mahogany perimeter frame & side rails lock onto legs (22% -> 52%)
+    const pFrame = progress(pct, 0.22, 0.52);
+    if (tpFrame) {
+      tpFrame.style.opacity = pFrame.toFixed(3);
+      tpFrame.style.transform = `translateY(${((1 - pFrame) * -14).toFixed(1)}px)`;
     }
 
-    // Stage 3: Marble tabletop lowers into place (44% -> 68%)
-    const pTop = progress(pct, 0.44, 0.68);
-    if (tpMarbleTop) {
-      tpMarbleTop.style.opacity = pTop.toFixed(3);
-      tpMarbleTop.style.transform = `translateY(${((1 - pTop) * -26).toFixed(1)}px)`;
+    // Stage 3: White Carrara marble top plate lowers into place (46% -> 76%)
+    const pTop = progress(pct, 0.46, 0.76);
+    if (tpTopPlate) {
+      tpTopPlate.style.opacity = pTop.toFixed(3);
+      tpTopPlate.style.transform = `translateY(${((1 - pTop) * -28).toFixed(1)}px)`;
     }
 
-    // Stage 4: Natural marble veins draw in (56% -> 78%)
-    const pVein = progress(pct, 0.56, 0.78);
-    if (vein1) vein1.style.strokeDashoffset = (180 * (1 - pVein)).toFixed(1);
-    if (vein2) vein2.style.strokeDashoffset = (170 * (1 - pVein)).toFixed(1);
+    // Stage 4: Natural marble veins draw across top plate (68% -> 88%)
+    const pVein = progress(pct, 0.68, 0.88);
+    if (vein1) vein1.style.strokeDashoffset = (160 * (1 - pVein)).toFixed(1);
+    if (vein2) vein2.style.strokeDashoffset = (160 * (1 - pVein)).toFixed(1);
+    if (vein3) vein3.style.strokeDashoffset = (120 * (1 - pVein)).toFixed(1);
 
-    // Stage 5: Marble sheen sweep (72% -> 90%)
+    // Stage 5: Diagonal sheen sweep across top plate (82% -> 98%)
     if (tpSheen) {
-      const pSheen = progress(pct, 0.72, 0.90);
-      const sheenX = -220 + pSheen * 440;
+      const pSheen = progress(pct, 0.82, 0.98);
+      const sheenX = -220 + pSheen * 460;
       tpSheen.setAttribute('x', sheenX.toFixed(1));
     }
 
-    // Stage 6: Soft fade near footer (90% -> 100%)
-    const pFadeOut = progress(pct, 0.90, 1.0);
-    teapoyWidget.style.opacity = (1 - pFadeOut * 0.88).toFixed(3);
+    // Keep completed table visible at bottom
+    teapoyWidget.style.opacity = '1';
 
     // Update stage label
     if (tpLabel) {
-      if (pct < 0.20) {
-        tpLabel.textContent = '01 · Tapered Legs';
-      } else if (pct < 0.46) {
-        tpLabel.textContent = '02 · Fluted Wood';
-      } else if (pct < 0.72) {
-        tpLabel.textContent = '03 · Marble Top';
-      } else if (pct < 0.90) {
+      if (pct < 0.25) {
+        tpLabel.textContent = '01 · Table Legs';
+      } else if (pct < 0.50) {
+        tpLabel.textContent = '02 · Mahogany Frame';
+      } else if (pct < 0.76) {
+        tpLabel.textContent = '03 · Marble Top Plate';
+      } else if (pct < 0.94) {
         tpLabel.textContent = '04 · Veined Polish';
       } else {
-        tpLabel.textContent = 'Azaaz Teapoy';
+        tpLabel.textContent = 'AZ 152 · Nesto Marble';
       }
     }
   }
@@ -236,6 +236,190 @@
     });
     marqueeTrack.addEventListener('mouseleave', function () {
       marqueeTrack.style.animationPlayState = 'running';
+    });
+  }
+
+  /* ── 9. Gallery Lightbox (Click, Zoom, Pan & Swipe) ── */
+  const galleryCells = Array.from(document.querySelectorAll('#gallery .gm-cell'));
+  const lightbox     = document.getElementById('gallery-lightbox');
+  const lbImg        = document.getElementById('lightbox-img');
+  const lbStage      = document.getElementById('lightbox-stage');
+  const lbCounter    = document.getElementById('lightbox-counter');
+  const lbCaption    = document.getElementById('lightbox-caption');
+  const lbZoomPct    = document.getElementById('lb-zoom-pct');
+  const lbClose      = document.getElementById('lb-close');
+  const lbBackdrop   = document.getElementById('lightbox-backdrop');
+  const lbPrev       = document.getElementById('lb-prev');
+  const lbNext       = document.getElementById('lb-next');
+  const lbZoomIn     = document.getElementById('lb-zoom-in');
+  const lbZoomOut    = document.getElementById('lb-zoom-out');
+  const lbZoomReset  = document.getElementById('lb-zoom-reset');
+
+  if (lightbox && lbImg && lbStage && galleryCells.length > 0) {
+    let currentIndex = 0;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let pointerDown = false;
+    let startX = 0;
+    let startY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+    let swipeDeltaX = 0;
+
+    function applyTransform() {
+      lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      if (lbZoomPct) lbZoomPct.textContent = Math.round(zoom * 100) + '%';
+      lbStage.classList.toggle('is-zoomed', zoom > 1);
+    }
+
+    function resetZoom() {
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    }
+
+    function setZoom(nextZoom) {
+      zoom = clamp(nextZoom, 1, 3);
+      if (zoom === 1) {
+        panX = 0;
+        panY = 0;
+      }
+      applyTransform();
+    }
+
+    function renderSlide(index) {
+      currentIndex = (index + galleryCells.length) % galleryCells.length;
+      const cell = galleryCells[currentIndex];
+      const img = cell.querySelector('img');
+      const label = cell.querySelector('.gm-label');
+      if (img) {
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.getAttribute('alt') || '';
+      }
+      if (lbCaption) {
+        lbCaption.textContent = label ? label.textContent : (img ? img.alt : '');
+      }
+      if (lbCounter) {
+        lbCounter.textContent = `${currentIndex + 1} / ${galleryCells.length}`;
+      }
+      resetZoom();
+    }
+
+    function openLightbox(index) {
+      renderSlide(index);
+      lightbox.hidden = false;
+      requestAnimationFrame(function () {
+        lightbox.classList.add('open');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      setTimeout(function () {
+        if (!lightbox.classList.contains('open')) {
+          lightbox.hidden = true;
+        }
+      }, 250);
+      document.body.style.overflow = '';
+      resetZoom();
+    }
+
+    galleryCells.forEach(function (cell, idx) {
+      cell.setAttribute('tabindex', '0');
+      cell.setAttribute('role', 'button');
+      cell.addEventListener('click', function () {
+        openLightbox(idx);
+      });
+      cell.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', function () { renderSlide(currentIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { renderSlide(currentIndex + 1); });
+    if (lbZoomIn) lbZoomIn.addEventListener('click', function () { setZoom(zoom + 0.5); });
+    if (lbZoomOut) lbZoomOut.addEventListener('click', function () { setZoom(zoom - 0.5); });
+    if (lbZoomReset) lbZoomReset.addEventListener('click', resetZoom);
+
+    // Double-click to toggle zoom
+    lbImg.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      setZoom(zoom > 1 ? 1 : 2);
+    });
+
+    // Mouse wheel zoom
+    lbStage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      setZoom(zoom + delta);
+    }, { passive: false });
+
+    // Pointer drag: pan when zoomed, swipe when at 1x
+    lbStage.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      pointerDown = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startPanX = panX;
+      startPanY = panY;
+      swipeDeltaX = 0;
+      lbStage.classList.add('is-dragging');
+      lbStage.setPointerCapture(e.pointerId);
+    });
+
+    lbStage.addEventListener('pointermove', function (e) {
+      if (!pointerDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (zoom > 1) {
+        panX = startPanX + dx;
+        panY = startPanY + dy;
+        applyTransform();
+      } else {
+        swipeDeltaX = dx;
+        lbImg.style.transform = `translateX(${(dx * 0.35).toFixed(1)}px) scale(1)`;
+      }
+    });
+
+    function endPointer(e) {
+      if (!pointerDown) return;
+      pointerDown = false;
+      lbStage.classList.remove('is-dragging');
+      if (lbStage.hasPointerCapture(e.pointerId)) {
+        lbStage.releasePointerCapture(e.pointerId);
+      }
+      if (zoom === 1) {
+        if (swipeDeltaX < -55) {
+          renderSlide(currentIndex + 1);
+        } else if (swipeDeltaX > 55) {
+          renderSlide(currentIndex - 1);
+        } else {
+          applyTransform();
+        }
+      }
+      swipeDeltaX = 0;
+    }
+
+    lbStage.addEventListener('pointerup', endPointer);
+    lbStage.addEventListener('pointercancel', endPointer);
+
+    // Keyboard navigation when lightbox is open
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+      else if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
+      else if (e.key === '+' || e.key === '=') setZoom(zoom + 0.5);
+      else if (e.key === '-') setZoom(zoom - 0.5);
+      else if (e.key === '0') resetZoom();
     });
   }
 
