@@ -1553,6 +1553,10 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 @media (max-width: 1024px) {
+  .nav-links { gap: 1.15rem; }
+  .nav-links a { font-size: 0.82rem; }
+  .nav-cta { padding: 0.45rem 1.05rem; }
+
   .about-grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .about-visual { min-height: 360px; }
   .about-visual img { height: 280px; }
