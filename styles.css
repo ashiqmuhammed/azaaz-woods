@@ -533,7 +533,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .collection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 28px;
 }
 
@@ -908,7 +908,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 24px;
 }
 
@@ -1541,49 +1541,62 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .footer-bottom a { color: rgba(255, 255, 255, 0.72); transition: color 0.2s; }
 .footer-bottom a:hover { color: var(--gold-bright); }
 
-/* ── Responsive Breakpoints (Desktop / Laptop / Mobile) ─ */
+/* ── Responsive Breakpoints (Ultra-wide / Laptop / Tablet / Mobile) ─ */
 
-/* Laptop (768px – 1200px) */
-@media (max-width: 1200px) {
+/* Ultra-wide (>= 1600px) */
+@media (min-width: 1600px) {
+  .container,
+  .gallery-mosaic {
+    max-width: 1360px;
+  }
   #teapoy-widget {
-    right: 2vw;
-    width: 165px;
-    padding: 10px 10px 8px;
+    right: 4.5vw;
+    width: 240px;
   }
 }
 
+/* Laptop (1025px – 1366px) */
+@media (max-width: 1366px) {
+  #teapoy-widget {
+    right: 2vw;
+    width: 180px;
+    padding: 12px 10px 8px;
+  }
+}
+
+/* Tablet & Small Laptop (<= 1024px) */
 @media (max-width: 1024px) {
   .nav-links { gap: 1.15rem; }
   .nav-links a { font-size: 0.82rem; }
   .nav-cta { padding: 0.45rem 1.05rem; }
+
+  .hero-content { margin-left: 4vw; max-width: 580px; }
 
   .about-grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .about-visual { min-height: 360px; }
   .about-visual img { height: 280px; }
 
   .craft-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .craft-visual { max-width: 540px; margin: 0 auto; }
+  .craft-visual { max-width: 540px; margin: 0 auto; width: 100%; }
   .craft-img { height: 380px; }
 
   .location-grid { grid-template-columns: 1fr; }
   .map-frame-wrap,
   .map-frame-wrap iframe { min-height: 320px; }
 
-  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.2rem; }
 
   .gallery-mosaic {
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto;
+    grid-auto-rows: 240px;
   }
   .gm-tall { grid-row: span 1; }
   .gm-wide { grid-column: span 1; }
 }
 
-/* Mobile (< 768px) */
-@media (max-width: 768px) {
-  :root { --nav-h: 66px; }
-
-  .section { padding: 70px 0; }
+/* Tablet Portrait & Mobile (<= 900px): Switch to hamburger & bottom pill */
+@media (max-width: 900px) {
+  :root { --nav-h: 68px; }
 
   .nav-links {
     display: none;
@@ -1594,29 +1607,25 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
     backdrop-filter: blur(16px);
     flex-direction: column;
     padding: 2rem 1.5rem 2.5rem;
-    gap: 1.4rem;
+    gap: 1.35rem;
     border-bottom: 1px solid rgba(47, 42, 114, 0.14);
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
   }
   .nav-links.open { display: flex; }
-  .nav-links a { font-size: 1.1rem; }
+  .nav-links a { font-size: 1.08rem; }
   .hamburger { display: flex; }
 
-  .hero-content { margin-left: 0; padding-bottom: 120px; }
-  .hero-stats { gap: 1.2rem; flex-wrap: wrap; }
+  .hero-content { margin-left: 0; max-width: 100%; padding-bottom: 120px; }
 
-  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
-
-  .gallery-mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .gm-cell { height: 220px; }
-
-  /* Mobile Teapoy Widget: compact bottom center pill */
+  /* Compact bottom-center Teapoy Widget */
   #teapoy-widget {
     top: auto;
     right: auto;
-    bottom: 20px;
+    bottom: max(16px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
-    width: 118px;
+    width: 122px;
     padding: 8px 10px 6px;
     gap: 4px;
   }
@@ -1625,8 +1634,37 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
     letter-spacing: 0.12em;
   }
 
+  .footer-bottom {
+    padding-bottom: 112px;
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  :root { --nav-h: 64px; }
+
+  .section { padding: 68px 0; }
+  .nav-logo-img { height: 46px; }
+
+  .hero-stats { gap: 1.2rem; flex-wrap: wrap; }
+
+  .craft-badge-float {
+    bottom: 14px;
+    right: 14px;
+    width: 92px;
+    height: 92px;
+  }
+  .craft-badge-num { font-size: 1.55rem; }
+
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+
+  .gallery-mosaic {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+  }
+
   .wa-float {
-    bottom: 20px;
+    bottom: max(16px, env(safe-area-inset-bottom));
     right: 16px;
     padding: 0.8rem;
     border-radius: 50%;
@@ -1635,9 +1673,34 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   .wa-float svg { width: 24px; height: 24px; }
 }
 
+/* Small Mobile (<= 480px, down to 320px) */
 @media (max-width: 480px) {
-  .hero-title { font-size: 2.5rem; }
-  .hero-actions { flex-direction: column; align-items: flex-start; }
-  .collection-grid { grid-template-columns: 1fr; }
-  .why-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 16px; }
+  .gallery-mosaic { padding: 0 16px; grid-auto-rows: 210px; }
+
+  .hero-content { padding: calc(var(--nav-h) + 32px) 16px 110px; }
+  .hero-title { font-size: clamp(2.1rem, 8.5vw, 2.7rem); }
+  .hero-sub { font-size: 0.96rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; }
+  .stat-divider { display: none; }
+
+  .about-card,
+  .location-card { padding: 1.45rem; }
+  .about-vertical-label { font-size: 2.1rem; top: 18px; right: 16px; }
+  .craft-img { height: 300px; }
+
+  .location-actions { flex-direction: column; }
+  .location-actions .btn { justify-content: center; width: 100%; }
+
+  .cta-section { padding: 76px 0; }
+  .faq-btn { padding: 1.05rem 1.15rem; font-size: 0.92rem; }
+  .faq-body p { padding: 0 1.15rem 1.05rem; }
+}
+
+/* Short Landscape Viewports */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero { min-height: auto; }
+  .hero-content { padding: calc(var(--nav-h) + 24px) 24px 64px; }
+  .scroll-cue { display: none; }
 }
